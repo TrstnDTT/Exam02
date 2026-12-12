@@ -1,0 +1,40 @@
+Assignment name  : ft_list_remove_if
+Expected files   : ft_list_remove_if.c
+Allowed functions: free
+--------------------------------------------------------------------------------
+
+Write a function called ft_list_remove_if that removes from the passed list
+every element whose data is "equal" to the reference data.
+
+It will be declared as follows:
+
+void    ft_list_remove_if(t_list **begin_list, void *data_ref, int (*cmp)());
+
+cmp takes two void* and returns 0 when both parameters are equal. An element
+must be removed when cmp(element->data, data_ref) == 0.
+
+Every removed element must be freed with free (only the element itself, NOT
+its data). The removal can hit the first element, the last element, several
+consecutive elements, or every element: *begin_list must always point to the
+new first element afterwards (NULL if the list became empty).
+
+If begin_list or *begin_list is NULL, the function does nothing.
+
+You have to use the following structure, in a file called ft_list.h:
+
+typedef struct      s_list
+{
+    struct s_list   *next;
+    void            *data;
+}                   t_list;
+
+Examples (cmp is strcmp-like, the list holds strings):
+
+list: "a" -> "b" -> "a" -> "c" -> "a"     data_ref: "a"
+after: "b" -> "c"
+
+list: "x" -> "x" -> "x"                   data_ref: "x"
+after: (empty, *begin_list == NULL)
+
+list: "1" -> "2" -> "3"                   data_ref: "4"
+after: "1" -> "2" -> "3"

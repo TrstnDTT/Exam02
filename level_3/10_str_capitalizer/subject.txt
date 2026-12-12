@@ -1,0 +1,33 @@
+Assignment name  : str_capitalizer
+Expected files   : str_capitalizer.c
+Allowed functions: write
+--------------------------------------------------------------------------------
+
+Write a program that takes one or several strings and, for each argument,
+puts the first character of each word in uppercase (if it is a letter) and
+all the other letters in lowercase, then displays the result followed by a
+newline.
+
+A "word" is a sequence of characters delimited by spaces/tabs or by the
+start/end of the string. If a word starts with something that is not a
+letter (a digit, a quote...), nothing is capitalized in it; its letters are
+simply lowercased.
+
+Spaces and tabs are displayed unchanged: do NOT remove or merge them.
+
+Each argument is displayed on its own line, in order.
+
+If there are no parameters, the program displays a newline.
+
+Examples:
+
+$> ./str_capitalizer | cat -e
+$
+$> ./str_capitalizer " Premier PETIT TesT" | cat -e
+ Premier Petit Test$
+$> ./str_capitalizer "DeuxiEmE tEST uN PEU moinS  facile" "   attention C'EST pas dur QUAND mEmE" "ALLer UN DeRNier 0123456789pour LA rouTE    E " | cat -e
+Deuxieme Test Un Peu Moins  Facile$
+   Attention C'est Pas Dur Quand Meme$
+Aller Un Dernier 0123456789pour La Route    E $
+$> ./str_capitalizer "" | cat -e
+$

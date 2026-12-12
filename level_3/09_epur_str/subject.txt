@@ -1,0 +1,32 @@
+Assignment name  : epur_str
+Expected files   : epur_str.c
+Allowed functions: write
+--------------------------------------------------------------------------------
+
+Write a program that takes a string and displays this string with exactly
+one space between words, with no spaces or tabs at the beginning or at the
+end, followed by a newline.
+
+A "word" is a sequence of characters that are not spaces or tabs, delimited
+by spaces/tabs or by the start/end of the string. Any run of spaces and/or
+tabs between two words is replaced by a single space.
+
+If the string contains no word, or if the number of parameters is not 1, the
+program displays only a newline.
+
+Examples:
+
+$> ./epur_str "See? It's easy to print the same thing" | cat -e
+See? It's easy to print the same thing$
+$> ./epur_str "  this        time it      will     be    more complex  . " | cat -e
+this time it will be more complex .$
+$> ./epur_str "	vous		voyez   c'est facile	" | cat -e
+vous voyez c'est facile$
+$> ./epur_str "   " | cat -e
+$
+$> ./epur_str "" | cat -e
+$
+$> ./epur_str "one" "two" | cat -e
+$
+$> ./epur_str | cat -e
+$

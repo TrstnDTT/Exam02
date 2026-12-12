@@ -1,0 +1,36 @@
+Assignment name  : ft_atoi_base
+Expected files   : ft_atoi_base.c
+Allowed functions: -
+--------------------------------------------------------------------------------
+
+Write a function that converts the string argument str (base N <= 16) to an
+integer (base 10) and returns it.
+
+The characters recognized in the input are: 0123456789abcdef. They are, of
+course, limited by the requested base: base 10 uses "0123456789", base 2 uses
+"01", base 16 uses all of them. Uppercase letters must also be recognized:
+"12fdb3" is the same as "12FDB3".
+
+A minus sign ('-') is interpreted only if it is the first character of the
+string. There is no '+' sign and no leading whitespace to skip.
+
+Conversion stops at the first character that is not a valid digit in the
+given base; the value read so far is returned.
+
+If str_base is lower than 2 or greater than 16, the function returns 0.
+
+Your function must be declared as follows:
+
+int     ft_atoi_base(const char *str, int str_base);
+
+Examples:
+
+ft_atoi_base("ff", 16)     -> 255
+ft_atoi_base("7fFF", 16)   -> 32767
+ft_atoi_base("-101", 2)    -> -5
+ft_atoi_base("777", 8)     -> 511
+ft_atoi_base("12", 2)      -> 1      (stops at '2')
+ft_atoi_base("-", 10)      -> 0
+ft_atoi_base("z", 16)      -> 0
+ft_atoi_base("10", 1)      -> 0      (invalid base)
+ft_atoi_base("10", 17)     -> 0      (invalid base)

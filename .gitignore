@@ -1,0 +1,9 @@
+# Only subjects, testers (main.c), given headers and the README are shared.
+# Solutions and binaries stay local.
+*
+!*/
+!.gitignore
+!README.txt
+!subject.txt
+!main.c
+!*.h

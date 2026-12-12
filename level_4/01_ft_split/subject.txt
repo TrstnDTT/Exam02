@@ -1,0 +1,30 @@
+Assignment name  : ft_split
+Expected files   : ft_split.c
+Allowed functions: malloc
+--------------------------------------------------------------------------------
+
+Write a function that takes a string, splits it into words, and returns them
+as a NULL-terminated array of strings.
+
+A "word" is a sequence of characters delimited by spaces, tabs, newlines, or
+by the start/end of the string. Separators never appear inside the returned
+words, and empty words are never produced, no matter how many separators
+follow each other.
+
+Each word must be a new, '\0'-terminated string allocated with malloc. The
+array itself is also allocated with malloc, and its last element is NULL.
+
+If the string is empty or only contains separators, the function returns an
+array whose only element is NULL.
+
+Your function must be declared as follows:
+
+char    **ft_split(char *str);
+
+Examples:
+
+ft_split("Hello world")               -> {"Hello", "world", NULL}
+ft_split("  \t one\n\ntwo   three\t") -> {"one", "two", "three", NULL}
+ft_split("42")                        -> {"42", NULL}
+ft_split("")                          -> {NULL}
+ft_split(" \t\n  ")                   -> {NULL}

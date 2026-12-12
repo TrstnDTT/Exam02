@@ -1,0 +1,28 @@
+Assignment name  : reverse_bits
+Expected files   : reverse_bits.c
+Allowed functions: -
+--------------------------------------------------------------------------------
+
+Write a function that takes a byte, reverses it bit by bit (like the example)
+and returns the result.
+
+The most significant bit becomes the least significant one, the second one
+becomes the second-to-last one, and so on.
+
+Your function must be declared as follows:
+
+unsigned char   reverse_bits(unsigned char octet);
+
+Example:
+
+  1 byte
+_____________
+ 0010  0110
+     ||
+     \/
+ 0110  0100
+
+reverse_bits(0x26)  -> 0x64     (38 -> 100)
+reverse_bits(0x01)  -> 0x80     (1 -> 128)
+reverse_bits(0xFF)  -> 0xFF
+reverse_bits(0x00)  -> 0x00

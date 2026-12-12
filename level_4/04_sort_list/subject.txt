@@ -1,0 +1,45 @@
+Assignment name  : sort_list
+Expected files   : sort_list.c
+Allowed functions: -
+--------------------------------------------------------------------------------
+
+Write the following function:
+
+t_list  *sort_list(t_list *lst, int (*cmp)(int, int));
+
+This function must sort the list given as a parameter, using the function
+pointer cmp to decide the order of the elements, and return a pointer to the
+first element of the sorted list.
+
+Duplicates must remain in the list. Inputs will always be consistent.
+
+You must use the type t_list described in the file list.h that is provided
+to you. You must include that file (#include "list.h"), but you must not turn
+it in. We will use our own to compile your assignment.
+
+Functions passed as cmp will always return a value different from 0 if a and
+b are in the right order, 0 otherwise.
+
+For example, the following function used as cmp sorts the list in ascending
+order:
+
+int ascending(int a, int b)
+{
+    return (a <= b);
+}
+
+list.h:
+
+typedef struct s_list t_list;
+
+struct s_list
+{
+    int     data;
+    t_list  *next;
+};
+
+Examples:
+
+list: 3 -> 1 -> 2 -> 1      cmp: ascending      result: 1 -> 1 -> 2 -> 3
+list: 5                     cmp: ascending      result: 5
+list: 1 -> 2 -> 3           cmp: descending     result: 3 -> 2 -> 1

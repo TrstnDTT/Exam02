@@ -1,0 +1,39 @@
+Assignment name  : rostring
+Expected files   : rostring.c
+Allowed functions: write, malloc, free
+--------------------------------------------------------------------------------
+
+Write a program that takes a string and displays this string after rotating
+it one word to the left.
+
+That is, the first word becomes the last one, and the others stay in the
+same order.
+
+A "word" is a sequence of characters that are not spaces or tabs, delimited
+by spaces/tabs or by the start/end of the string.
+
+In the output, words are separated by exactly one space. There is no space
+at the beginning nor at the end of the output, whatever the input looked
+like. The output is followed by a newline.
+
+If the string contains only one word, it is displayed alone. If it contains
+no word at all, only a newline is displayed.
+
+If the number of parameters is not 1, the program displays a newline.
+
+Examples:
+
+$> ./rostring "abc   " | cat -e
+abc$
+$> ./rostring "Que la      lumiere soit et la lumiere fut" | cat -e
+la lumiere soit et la lumiere fut Que$
+$> ./rostring "     AkjhZ zLKIJz , 23y" | cat -e
+zLKIJz , 23y AkjhZ$
+$> ./rostring "first	second  third" | cat -e
+second third first$
+$> ./rostring "    " | cat -e
+$
+$> ./rostring | cat -e
+$
+$> ./rostring "a b" "c" | cat -e
+$
