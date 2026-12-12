@@ -30,3 +30,47 @@ EXAM RANK 02 - HARDEST EXERCISES
                       don't confuse it with swap_bits (nibble swap).
 21_ft_range           Size is abs(end - start) + 1, computed in a long; count
                       DOWN when start > end, and (0, 0) still returns [0].
+
+
+WHAT TO LEARN FIRST
+===================
+Ranked by how much each one teaches that you reuse elsewhere. Learn a
+"core" exercise well and the ones listed under it become variations.
+
+1. 01_ft_split  -- the "word loop": skip separators, mark the start of a word,
+   find its end. Plus malloc'ing an array of strings and NULL-terminating it.
+   Makes easier: 09_epur_str, 07_rostring, 15_rev_wstr, 10_str_capitalizer
+   (all of them are "walk the words, print them differently").
+
+2. 08_ft_atoi_base  -- parsing digits from a string (sign, base, stop at the
+   first invalid char). Every argv number exercise needs an atoi.
+   Makes easier: 11_print_hex, 12_add_prime_sum, 06_fprime.
+
+3. 05_ft_itoa  -- going the other way: count digits, use a long for INT_MIN,
+   fill the buffer from the end. The recursive putnbr (print n/base, then
+   n%base) is the same idea without malloc.
+   Makes easier: 11_print_hex, 12_add_prime_sum (printing the result),
+   21_ft_range (same "compute the size, then malloc exactly that").
+
+4. Linked lists, in this order:
+   17_ft_list_foreach   -- plain traversal: while (lst) { ...; lst = lst->next; }
+   02_ft_list_remove_if -- pointer to pointer (t_list **), relinking, free.
+   04_sort_list         -- bubble sort by swapping data, restart from head.
+   Learn 16_sort_int_tab next to sort_list: same bubble sort on an array.
+
+5. 13_union  -- the seen[256] table indexed by (unsigned char). Any "each
+   char only once" / "is this char in the other string" problem uses it.
+   Makes easier: 20_inter (same table, different condition).
+
+6. 18_rot_13  -- character arithmetic ('a' + (c - 'a' + 13) % 26) and
+   isupper/islower checks done by hand.
+   Makes easier: 19_rotone, 10_str_capitalizer (case toggling).
+
+7. 12_add_prime_sum / 06_fprime  -- the is_prime loop (i * i <= n) and
+   dividing by a factor until it no longer divides. Learn one, the other
+   is the same logic.
+
+Standalone (nothing else builds on them, still worth one practice run):
+   03_flood_fill    -- recursion on a 2D grid with bounds checks.
+   14_reverse_bits  -- bit shifting and masking (also covers swap_bits and
+                       print_bits from lower levels).
